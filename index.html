@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Minsk Auto — Каталог демо-сайтов (100)</title>
+  <style>
+    :root {
+      --bg: #0a0a0c;
+      --surface: #121216;
+      --surface-hover: #18181e;
+      --border: #23232b;
+      --text: #f3f4f6;
+      --muted: #8e929f;
+      --accent: #ffffff;
+      --accent-fg: #0a0a0c;
+      --badge-sto: #1e293b;
+      --badge-sto-text: #93c5fd;
+      --badge-tire: #272017;
+      --badge-tire-text: #fcd34d;
+      --badge-wash: #132a24;
+      --badge-wash-text: #6ee7b7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .title-block h1 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .title-block p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    .stats {
+      font-size: 13px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+      align-items: center;
+    }
+
+    .search-box {
+      flex: 1 1 300px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .search-box input:focus {
+      border-color: #525263;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: #3a3a46;
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .card:hover {
+      background: var(--surface-hover);
+      border-color: #343440;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .card-num {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    .badge.sto { background: var(--badge-sto); color: var(--badge-sto-text); }
+    .badge.tire { background: var(--badge-tire); color: var(--badge-tire-text); }
+    .badge.wash { background: var(--badge-wash); color: var(--badge-wash-text); }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 4px;
+    }
+
+    .card-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .card-meta a {
+      color: var(--text);
+      text-decoration: none;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card-meta a:hover {
+      text-decoration: underline;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-primary {
+      flex: 1;
+      text-align: center;
+      background: var(--accent);
+      color: var(--accent-fg);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 6px;
+      transition: opacity 0.15s;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn-secondary:hover {
+      background: #1f1f26;
+      border-color: #3e3e4c;
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title-block">
+        <h1>Minsk Auto — Демо-ветка</h1>
+        <p>Навигация по 100 демо-сайтам в репозитории GitHub Pages</p>
+      </div>
+      <div class="stats" id="counter">Показано: 100 из 100</div>
+    </header>
+
+    <div class="controls">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Поиск по названию, №, адресу, телефону или папке..." autocomplete="off" />
+      </div>
+      <div class="filters" id="filterGroup">
+        <button class="filter-btn active" data-cat="all">Все (100)</button>
+        <button class="filter-btn" data-cat="sto">СТО / Автосервис</button>
+        <button class="filter-btn" data-cat="tire">Шиномонтаж</button>
+        <button class="filter-btn" data-cat="wash">Автомойка / Детейлинг</button>
+      </div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <script>
+    const BASE_URL = "https://k1ir2i3l4l5.github.io/minsk-auto/";
+    const SITES = [
+  {
+    "id": 1,
+    "name": "Автоэлектрик Минск",
+    "cat": "sto",
+    "catLabel": "автосервис",
+    "addr": "Партизанский пр-т 179",
+    "phone": "+375297084163",
+    "place": "ChIJwUiAR6HN20YRBnMkFrJYTx8",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJwUiAR6HN20YRBnMkFrJYTx8",
+    "slug": "avtoelektrik-minsk"
+  },
+  {
+    "id": 2,
+    "name": "Ремонт Глушителей",
+    "cat": "sto",
+    "catLabel": "автосервис",
+    "addr": "ул. Некрасова 73",
+    "phone": "+375296982838",
+    "place": "ChIJ2zG6OLTP20YRogF38DS8Yj4",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJ2zG6OLTP20YRogF38DS8Yj4",
+    "slug": "remont-glushiteley"
+  },
+  {
+    "id": 3,
+    "name": "Reflect Drive — покраска авто",
+    "cat": "sto",
+    "catLabel": "автосервис",
+    "addr": "ул. Франциска Скорины 52а",
+    "phone": "+375297523051",
+    "place": "ChIJLyYlnK7O20YR1U-ZzcyUL0Q",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJLyYlnK7O20YR1U-ZzcyUL0Q",
+    "slug": "reflect-drive-pokraska-avto"
+  },
+  {
+    "id": 4,
+    "name": "СТО Ремонт глушителей",
+    "cat": "sto",
+    "catLabel": "автосервис",
+    "addr": "1-й Твёрдый пер. 7",
+    "phone": "+375293986321",
+    "place": "ChIJExY-0W7P20YRIFnXbRyiMk4",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJExY-0W7P20YRIFnXbRyiMk4",
+    "slug": "sto-remont-glushiteley"
+  },
+  {
+    "id": 5,
+    "name": "СТО ПоршеньСервис",
+    "cat": "sto",
+    "catLabel": "автосервис",
+    "addr": "ул. Франциска Скорины 52",
+    "phone": "+375296665323",
+    "place": "ChIJP_8br67O20YRfV1afuDeSco",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJP_8br67O20YRfV1afuDeSco",
+    "slug": "sto-porshenservis"
+  },
+  {
+    "id": 6,
+    "name": "СТО Вкладыш Гараж",
+    "cat": "sto",
+    "catLabel": "автосервис",
+    "addr": "пер. Бехтерева 6/4",
+    "phone": "+375445355545",
+    "place": "ChIJoXvgh3HP20YROtUiuDZ0M0g",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJoXvgh3HP20YROtUiuDZ0M0g",
+    "slug": "sto-vkladysh-garazh"
+  },
+  {
+    "id": 7,
+    "name": "ReStart — ремонт генераторов и стартеров",
+    "cat": "sto",
+    "catLabel": "автосервис",
+    "addr": "ул. Петруся Бровки 30/7",
+    "phone": "+375295582582",
+    "place": "ChIJSQW8Dg7P20YRPcQcbi3-GG0",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJSQW8Dg7P20YRPcQcbi3-GG0",
+    "slug": "restart-remont-generatorov-i-starterov"
+  },
+  {
+    "id": 8,
+    "name": "Има авто",
+    "cat": "sto",
+    "catLabel": "автосервис",
+    "addr": "Михайлов проезд 1/1, Колодищи",
+    "phone": "+375293841070",
+    "place": "ChIJt_aopSrM20YR2Ic10Kg-TJ8",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJt_aopSrM20YR2Ic10Kg-TJ8",
+    "slug": "ima-avto"
+  },
+  {
+    "id": 9,
+    "name": "3D развал-схождение Hofmann",
+    "cat": "sto",
+    "catLabel": "автосервис",
+    "addr": "ул. Змитрока Бядули 13",
+    "phone": "+375292900000",
+    "place": "ChIJycDJeKzP20YRARpF53Yksag",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJycDJeKzP20YRARpF53Yksag",
+    "slug": "3d-razval-shozhdenie-hofmann"
+  },
+  {
+    "id": 10,
+    "name": "Хоттабыч сервис",
+    "cat": "sto",
+    "catLabel": "автосервис",
+    "addr": "ул. Карвата 91",
+    "phone": "+375297187024",
+    "place": "ChIJHQI72CnM20YRP4ecy-Ytti8",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJHQI72CnM20YRP4ecy-Ytti8",
+    "slug": "hottabych-servis"
+  },
+  {
+    "id": 11,
+    "name": "СТО Гараж-Мастер",
+    "cat": "sto",
+    "catLabel": "автосервис",
+    "addr": "ул. Спортивная 19а, Цнянка",
+    "phone": "+375296986364",
+    "place": "ChIJMXiN5NrF20YRZ9gkWxL3Xnw",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJMXiN5NrF20YRZ9gkWxL3Xnw",
+    "slug": "sto-garazh-master"
+  },
+  {
+    "id": 12,
+    "name": "Стартерсервис",
+    "cat": "sto",
+    "catLabel": "автосервис",
+    "addr": "ул. Кольцова 48",
+    "phone": "+375296622036",
+    "place": "ChIJj57tpUXP20YRHfCrMeXAKs8",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJj57tpUXP20YRHfCrMeXAKs8",
+    "slug": "starterservis"
+  },
+  {
+    "id": 13,
+    "name": "СТО OverDrive Service",
+    "cat": "sto",
+    "catLabel": "автосервис",
+    "addr": "ул. Слободская 2",
+    "phone": "+375296036160",
+    "place": "ChIJbTs5KF_a20YRG6EP2MaMtUg",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJbTs5KF_a20YRG6EP2MaMtUg",
+    "slug": "sto-overdrive-service"
+  },
+  {
+    "id": 14,
+    "name": "Развал-схождение 3Д",
+    "cat": "sto",
+    "catLabel": "автосервис",
+    "addr": "ул. Будславская 19к1",
+    "phone": "+375296235623",
+    "place": "ChIJLwUAwH_R20YRn_eEo0emQRc",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJLwUAwH_R20YRn_eEo0emQRc",
+    "slug": "razval-shozhdenie-3d"
+  },
+  {
+    "id": 15,
+    "name": "СТО Автоэлектрик",
+    "cat": "sto",
+    "catLabel": "автосервис",
+    "addr": "ул. Ваупшасова 3Г",
+    "phone": "+375293765030",
+    "place": "ChIJgwVF5A_P20YRcPBovxQoMBI",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJgwVF5A_P20YRcPBovxQoMBI",
+    "slug": "sto-avtoelektrik"
+  },
+  {
+    "id": 16,
+    "name": "Ремонт рулевых реек PRO",
+    "cat": "sto",
+    "catLabel": "автосервис",
+    "addr": "Логойский тракт 20а",
+    "phone": "+375296705937",
+    "place": "ChIJczbTxHbP20YRJ-_b9tu43zg",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJczbTxHbP20YRJ-_b9tu43zg",
+    "slug": "remont-rulevyh-reek-pro"
+  },
+  {
+    "id": 17,
+    "name": "Ремонт глушителей",
+    "cat": "sto",
+    "catLabel": "автосервис",
+    "addr": "Меньковский тракт, Богатырёво",
+    "phone": "+375291611142",
+    "place": "ChIJYYa1BjDb20YRfFXdJLRcxDg",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJYYa1BjDb20YRfFXdJLRcxDg",
+    "slug": "remont-glushiteley-2"
+  },
+  {
+    "id": 18,
+    "name": "СТО Автопрерогатива",
+    "cat": "sto",
+    "catLabel": "автосервис",
+    "addr": "ул. Селицкого 115к2",
+    "phone": "+375296133215",
+    "place": "ChIJDbUgNmfO20YRj29iUFQAozk",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJDbUgNmfO20YRj29iUFQAozk",
+    "slug": "sto-avtoprerogativa"
+  },
+  {
+    "id": 19,
+    "name": "СТО МАКСИМАЛ",
+    "cat": "sto",
+    "catLabel": "автосервис",
+    "addr": "Бетонный пр-д 5а",
+    "phone": "+375293216520",
+    "place": "ChIJndZkblXF20YRa7mgvmVbSNw",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJndZkblXF20YRa7mgvmVbSNw",
+    "slug": "sto-maksimal"
+  },
+  {
+    "id": 20,
+    "name": "Jan Performance",
+    "cat": "tire",
+    "catLabel": "автосервис и шиномонтаж",
+    "addr": "д. Большое Стиклево",
+    "phone": "+375298702702",
+    "place": "ChIJRZFfkCDN20YRgUu7StXkflw",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJRZFfkCDN20YRgUu7StXkflw",
+    "slug": "jan-performance"
+  },
+  {
+    "id": 21,
+    "name": "СТО ПЕТРЕНКО",
+    "cat": "sto",
+    "catLabel": "автосервис",
+    "addr": "ул. Глаголева 39",
+    "phone": "+375296565669",
+    "place": "ChIJHTxfKdrb20YRT5EiHpG7AMU",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJHTxfKdrb20YRT5EiHpG7AMU",
+    "slug": "sto-petrenko"
+  },
+  {
+    "id": 22,
+    "name": "Автостекла",
+    "cat": "sto",
+    "catLabel": "автосервис",
+    "addr": "ул. Нововиленская 48",
+    "phone": "+375445759555",
+    "place": "ChIJx8mUf57F20YRtyo18efv1YQ",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJx8mUf57F20YRtyo18efv1YQ",
+    "slug": "avtostekla"
+  },
+  {
+    "id": 23,
+    "name": "СТО Авто ТУТ",
+    "cat": "sto",
+    "catLabel": "автосервис",
+    "addr": "ул. Левкова 9-75",
+    "phone": "+375295523030",
+    "place": "ChIJM54aaSjQ20YRzdvIuwn2SJ8",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJM54aaSjQ20YRzdvIuwn2SJ8",
+    "slug": "sto-avto-tut"
+  },
+  {
+    "id": 24,
+    "name": "СТО ДВС-СЕРВИС",
+    "cat": "sto",
+    "catLabel": "автосервис",
+    "addr": "ул. Сёменова 4",
+    "phone": "+375293531346",
+    "place": "ChIJ34ooYfjR20YRxfg5LXBmb1Q",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJ34ooYfjR20YRxfg5LXBmb1Q",
+    "slug": "sto-dvs-servis"
+  },
+  {
+    "id": 25,
+    "name": "Заправка кондиционера MaiShina",
+    "cat": "sto",
+    "catLabel": "автосервис",
+    "addr": "ул. Казинца 6/1",
+    "phone": "+375447603032",
+    "place": "ChIJJ7kuI7jR20YRN0UGAWaZqzg",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJJ7kuI7jR20YRN0UGAWaZqzg",
+    "slug": "zapravka-konditsionera-maishina"
+  },
+  {
+    "id": 26,
+    "name": "Стартерплюс",
+    "cat": "sto",
+    "catLabel": "автосервис",
+    "addr": "ул. Нововиленская 44, бокс 320",
+    "phone": "+375257607559",
+    "place": "ChIJLzMk77rF20YRuLzboV7hAp8",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJLzMk77rF20YRuLzboV7hAp8",
+    "slug": "starterplyus"
+  },
+  {
+    "id": 27,
+    "name": "Тонировка и антигравийная защита",
+    "cat": "sto",
+    "catLabel": "автосервис",
+    "addr": "Партизанский пр-т 179",
+    "phone": "+375297537018",
+    "place": "ChIJMUArtgXN20YRZCD5n1EjEE0",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJMUArtgXN20YRZCD5n1EjEE0",
+    "slug": "tonirovka-i-antigraviynaya-zashchita"
+  },
+  {
+    "id": 28,
+    "name": "Кузовной ремонт и покраска авто",
+    "cat": "sto",
+    "catLabel": "автосервис",
+    "addr": "пр-т газеты Звезда 3",
+    "phone": "+375445387172",
+    "place": "ChIJAYd2qzzP20YRErsfY9aS9dM",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJAYd2qzzP20YRErsfY9aS9dM",
+    "slug": "kuzovnoy-remont-i-pokraska-avto"
+  },
+  {
+    "id": 29,
+    "name": "СТО Хьюстон",
+    "cat": "sto",
+    "catLabel": "автосервис",
+    "addr": "ул. Казинца 33/10",
+    "phone": "+375291365566",
+    "place": "ChIJN41ypBTR20YRtIAQwyEJGnk",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJN41ypBTR20YRtIAQwyEJGnk",
+    "slug": "sto-hyuston"
+  },
+  {
+    "id": 30,
+    "name": "Олсервис Воркшоп СТО",
+    "cat": "sto",
+    "catLabel": "автосервис",
+    "addr": "ул. Тимирязева 9к4",
+    "phone": "+375447074242",
+    "place": "ChIJPaTTrFfP20YRv3OrPMFZIm4",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJPaTTrFfP20YRv3OrPMFZIm4",
+    "slug": "olservis-vorkshop-sto"
+  },
+  {
+    "id": 31,
+    "name": "СТО МоёАвтО",
+    "cat": "sto",
+    "catLabel": "автосервис",
+    "addr": "ул. Тростенецкая 13",
+    "phone": "+375291282610",
+    "place": "ChIJ6xxmfzPO20YRlpOdojlSHrs",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJ6xxmfzPO20YRlpOdojlSHrs",
+    "slug": "sto-moyoavto"
+  },
+  {
+    "id": 32,
+    "name": "ООО КаСТОтех",
+    "cat": "sto",
+    "catLabel": "автосервис",
+    "addr": "ул. Карвата 91",
+    "phone": "+375296719961",
+    "place": "ChIJzUr76oLO20YRmIwETyrRC14",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJzUr76oLO20YRmIwETyrRC14",
+    "slug": "ooo-kastoteh"
+  },
+  {
+    "id": 33,
+    "name": "ДАФ-93",
+    "cat": "sto",
+    "catLabel": "автосервис",
+    "addr": "ул. Алтайская 1б",
+    "phone": "+375296642877",
+    "place": "ChIJrWKine_N20YRKuJ3VV1eOkg",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJrWKine_N20YRKuJ3VV1eOkg",
+    "slug": "daf-93"
+  },
+  {
+    "id": 34,
+    "name": "Ремонт суппортов",
+    "cat": "sto",
+    "catLabel": "автосервис",
+    "addr": "ул. Гурского 7а",
+    "phone": "+375296253580",
+    "place": "ChIJf3NZJDXb20YRKJRg0HsP29k",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJf3NZJDXb20YRKJRg0HsP29k",
+    "slug": "remont-supportov"
+  },
+  {
+    "id": 35,
+    "name": "СТО DM-SERVICE",
+    "cat": "sto",
+    "catLabel": "автосервис",
+    "addr": "ул. Полевая 12, Озерцо",
+    "phone": "+375295844464",
+    "place": "ChIJocB3iz_b20YRzuWJv-qyU5Y",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJocB3iz_b20YRzuWJv-qyU5Y",
+    "slug": "sto-dm-service"
+  },
+  {
+    "id": 36,
+    "name": "avtoshaman",
+    "cat": "sto",
+    "catLabel": "автосервис",
+    "addr": "ул. Кижеватова 60к5",
+    "phone": "",
+    "place": "ChIJqw8uI_7L20YR7x6E-sTjeMU",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJqw8uI_7L20YR7x6E-sTjeMU",
+    "slug": "avtoshaman"
+  },
+  {
+    "id": 37,
+    "name": "Развал-схождение 3D",
+    "cat": "sto",
+    "catLabel": "автосервис",
+    "addr": "ул. Куприянова 4",
+    "phone": "+375299412311",
+    "place": "ChIJ5QgtEPnP20YRLnhWUxKvE0s",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJ5QgtEPnP20YRLnhWUxKvE0s",
+    "slug": "razval-shozhdenie-3d-2"
+  },
+  {
+    "id": 38,
+    "name": "СТО ИП Бобко В.В.",
+    "cat": "sto",
+    "catLabel": "автосервис",
+    "addr": "ул. Одоевского 10а-50а",
+    "phone": "+375296104950",
+    "place": "ChIJX7iqtr3F20YRUYjVM-YCAtQ",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJX7iqtr3F20YRUYjVM-YCAtQ",
+    "slug": "sto-ip-bobko-v-v"
+  },
+  {
+    "id": 39,
+    "name": "СТО ДИАтехник",
+    "cat": "sto",
+    "catLabel": "автосервис",
+    "addr": "Долгиновский тракт 150",
+    "phone": "+375447488971",
+    "place": "ChIJiaj8G5PF20YR4JZOtb5JFu8",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJiaj8G5PF20YR4JZOtb5JFu8",
+    "slug": "sto-diatehnik"
+  },
+  {
+    "id": 40,
+    "name": "СТО Фиксатор",
+    "cat": "sto",
+    "catLabel": "автосервис",
+    "addr": "Партизанский пр-т 179",
+    "phone": "+375336617270",
+    "place": "ChIJawxroUuFxEYRCIjigPXFVMk",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJawxroUuFxEYRCIjigPXFVMk",
+    "slug": "sto-fiksator"
+  },
+  {
+    "id": 41,
+    "name": "Автосервис Элементаль",
+    "cat": "sto",
+    "catLabel": "автосервис",
+    "addr": "ул. Карла Либкнехта 128в",
+    "phone": "+375293373536",
+    "place": "ChIJgV0Fuxjb20YROH-tGEq8swo",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJgV0Fuxjb20YROH-tGEq8swo",
+    "slug": "avtoservis-elemental"
+  },
+  {
+    "id": 42,
+    "name": "СТО Вендера-сервис",
+    "cat": "sto",
+    "catLabel": "автосервис",
+    "addr": "ул. Солтыса 22",
+    "phone": "+375445330202",
+    "place": "ChIJydv_piHP20YRhXqF5Alht8w",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJydv_piHP20YRhXqF5Alht8w",
+    "slug": "sto-vendera-servis"
+  },
+  {
+    "id": 43,
+    "name": "СТО на Харьковской",
+    "cat": "sto",
+    "catLabel": "автосервис",
+    "addr": "ул. Харьковская 57а",
+    "phone": "+375299888100",
+    "place": "ChIJkbVU7FXF20YRgijXM8GkWss",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJkbVU7FXF20YRgijXM8GkWss",
+    "slug": "sto-na-harkovskoy"
+  },
+  {
+    "id": 44,
+    "name": "СТО Goldencar",
+    "cat": "sto",
+    "catLabel": "автосервис",
+    "addr": "ул. Кижеватова 8А",
+    "phone": "+375292441111",
+    "place": "ChIJ8xWeY1PR20YRb2TA-_I7fPI",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJ8xWeY1PR20YRb2TA-_I7fPI",
+    "slug": "sto-goldencar"
+  },
+  {
+    "id": 45,
+    "name": "АвтоСервисМастер",
+    "cat": "sto",
+    "catLabel": "автосервис",
+    "addr": "ул. Сурганова 50к2",
+    "phone": "+375296159015",
+    "place": "ChIJEdIApgzP20YRD7aspTfzx-o",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJEdIApgzP20YRD7aspTfzx-o",
+    "slug": "avtoservismaster"
+  },
+  {
+    "id": 46,
+    "name": "Power Plus — ремонт БМВ",
+    "cat": "sto",
+    "catLabel": "автосервис",
+    "addr": "ул. Куприянова 2/1",
+    "phone": "+375296490603",
+    "place": "ChIJnRpuKUjP20YR9f4xrk_L4vM",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJnRpuKUjP20YR9f4xrk_L4vM",
+    "slug": "power-plus-remont-bmv"
+  },
+  {
+    "id": 47,
+    "name": "Кузовной ремонт СТО ЛИГА 69",
+    "cat": "sto",
+    "catLabel": "автосервис",
+    "addr": "ул. Рыбалко 26/9",
+    "phone": "+375298513031",
+    "place": "ChIJw8krn1zP20YRhYG9q_K44Ls",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJw8krn1zP20YRhYG9q_K44Ls",
+    "slug": "kuzovnoy-remont-sto-liga-69"
+  },
+  {
+    "id": 48,
+    "name": "Шиномонтаж на Городецкой",
+    "cat": "tire",
+    "catLabel": "шиномонтаж",
+    "addr": "ул. Городецкая 69",
+    "phone": "+375295665339",
+    "place": "ChIJw_So_tLO20YRr9BahD-03tY",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJw_So_tLO20YRr9BahD-03tY",
+    "slug": "shinomontazh-na-gorodetskoy"
+  },
+  {
+    "id": 49,
+    "name": "Круглосуточный шиномонтаж на Ландера",
+    "cat": "tire",
+    "catLabel": "шиномонтаж",
+    "addr": "ул. Ландера 54а",
+    "phone": "+375291560693",
+    "place": "ChIJtX0Pc5LQ20YRFwlxJDKoX3c",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJtX0Pc5LQ20YRFwlxJDKoX3c",
+    "slug": "kruglosutochnyy-shinomontazh-na-landera"
+  },
+  {
+    "id": 50,
+    "name": "Шиномонтаж Пушкина 70а",
+    "cat": "tire",
+    "catLabel": "шиномонтаж",
+    "addr": "пр-т Пушкина 70а",
+    "phone": "+375333888676",
+    "place": "ChIJk7JinWvF20YRG4YWaG4lT3A",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJk7JinWvF20YRG4YWaG4lT3A",
+    "slug": "shinomontazh-pushkina-70a"
+  },
+  {
+    "id": 51,
+    "name": "АльфаРАДИАЛ",
+    "cat": "tire",
+    "catLabel": "шиномонтаж",
+    "addr": "пер. Ольшевского 7",
+    "phone": "+375293404487",
+    "place": "ChIJFcAQL0PF20YR2bO2D1cWZ-I",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJFcAQL0PF20YR2bO2D1cWZ-I",
+    "slug": "alfaradial"
+  },
+  {
+    "id": 52,
+    "name": "Шиномонтаж в Уручье",
+    "cat": "tire",
+    "catLabel": "шиномонтаж",
+    "addr": "ул. Почтовая 14",
+    "phone": "+375293802155",
+    "place": "ChIJk9hqPD7J20YReUocHdy_CuY",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJk9hqPD7J20YReUocHdy_CuY",
+    "slug": "shinomontazh-v-uruche"
+  },
+  {
+    "id": 53,
+    "name": "Шиномонтаж на Тимошенко",
+    "cat": "tire",
+    "catLabel": "шиномонтаж",
+    "addr": "ул. Тимошенко 13",
+    "phone": "+375296410431",
+    "place": "ChIJmUgxXsza20YRze2pa5Y2aas",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJmUgxXsza20YRze2pa5Y2aas",
+    "slug": "shinomontazh-na-timoshenko"
+  },
+  {
+    "id": 54,
+    "name": "Шиномонтаж МайШина",
+    "cat": "tire",
+    "catLabel": "шиномонтаж",
+    "addr": "ул. Казинца 6/1",
+    "phone": "+375447603032",
+    "place": "ChIJkyFDi-vR20YRFDHoR4xtS8E",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJkyFDi-vR20YRFDHoR4xtS8E",
+    "slug": "shinomontazh-mayshina"
+  },
+  {
+    "id": 55,
+    "name": "SHAR_AVTO",
+    "cat": "tire",
+    "catLabel": "шиномонтаж",
+    "addr": "ул. Берута 3Б к1",
+    "phone": "+375296941715",
+    "place": "ChIJje6f7XrF20YRAONXpAmIFcM",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJje6f7XrF20YRAONXpAmIFcM",
+    "slug": "shar-avto"
+  },
+  {
+    "id": 56,
+    "name": "У Братьев",
+    "cat": "tire",
+    "catLabel": "шиномонтаж",
+    "addr": "пер. Стебенёва 9а",
+    "phone": "+375291853579",
+    "place": "ChIJX1nY36fR20YR7tY9-mXyAbg",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJX1nY36fR20YR7tY9-mXyAbg",
+    "slug": "u-bratev"
+  },
+  {
+    "id": 57,
+    "name": "Шиномонтаж и правка дисков",
+    "cat": "tire",
+    "catLabel": "шиномонтаж",
+    "addr": "1-й пер. Кольцова 27",
+    "phone": "+375445623039",
+    "place": "ChIJTQJJZHnP20YRxN2pzmdnxcg",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJTQJJZHnP20YRxN2pzmdnxcg",
+    "slug": "shinomontazh-i-pravka-diskov"
+  },
+  {
+    "id": 58,
+    "name": "Шиномонтаж Казинца 127",
+    "cat": "tire",
+    "catLabel": "шиномонтаж",
+    "addr": "ул. Казинца 127",
+    "phone": "+375257074040",
+    "place": "ChIJVR6BevrQ20YR0fxB_LLGliA",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJVR6BevrQ20YR0fxB_LLGliA",
+    "slug": "shinomontazh-kazintsa-127"
+  },
+  {
+    "id": 59,
+    "name": "GRIZZLY SERVICE",
+    "cat": "tire",
+    "catLabel": "шиномонтаж",
+    "addr": "ул. Ефросиньи Полоцкой 4/10",
+    "phone": "+375447332277",
+    "place": "ChIJMyKi1jTF20YR0vG0xZ1361o",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJMyKi1jTF20YR0vG0xZ1361o",
+    "slug": "grizzly-service"
+  },
+  {
+    "id": 60,
+    "name": "Шиномонтаж на Платонова",
+    "cat": "tire",
+    "catLabel": "шиномонтаж",
+    "addr": "ул. Платонова 24/2",
+    "phone": "+375447279242",
+    "place": "ChIJp696hGLP20YRdf5eiXisK40",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJp696hGLP20YRdf5eiXisK40",
+    "slug": "shinomontazh-na-platonova"
+  },
+  {
+    "id": 61,
+    "name": "Грузовой шиномонтаж TIR",
+    "cat": "tire",
+    "catLabel": "шиномонтаж",
+    "addr": "ул. Монтажников 53/1",
+    "phone": "+375296601414",
+    "place": "ChIJk04n6_fb20YRfGlWqUBaVOM",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJk04n6_fb20YRfGlWqUBaVOM",
+    "slug": "gruzovoy-shinomontazh-tir"
+  },
+  {
+    "id": 62,
+    "name": "Шиномонтаж на Железнодорожной",
+    "cat": "tire",
+    "catLabel": "шиномонтаж",
+    "addr": "ул. Железнодорожная 41",
+    "phone": "+375293718818",
+    "place": "ChIJ5a-Kv3rR20YR-vh2i5s5Ws0",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJ5a-Kv3rR20YR-vh2i5s5Ws0",
+    "slug": "shinomontazh-na-zheleznodorozhnoy"
+  },
+  {
+    "id": 63,
+    "name": "Шиномонтаж у Валеры 24/7",
+    "cat": "tire",
+    "catLabel": "шиномонтаж",
+    "addr": "ул. Радиальная 19",
+    "phone": "+375291588275",
+    "place": "ChIJk_SGGL7P20YRJSToJh_dxkE",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJk_SGGL7P20YRJSToJh_dxkE",
+    "slug": "shinomontazh-u-valery-24-7"
+  },
+  {
+    "id": 64,
+    "name": "Автошина Плюс",
+    "cat": "tire",
+    "catLabel": "шиномонтаж",
+    "addr": "ул. Шишкина 20",
+    "phone": "+375296304103",
+    "place": "ChIJSYt7zXbR20YRbG-C4Kxc934",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJSYt7zXbR20YRbG-C4Kxc934",
+    "slug": "avtoshina-plyus"
+  },
+  {
+    "id": 65,
+    "name": "Шиномонтаж на Чернышевского",
+    "cat": "tire",
+    "catLabel": "шиномонтаж",
+    "addr": "ул. Чернышевского 8",
+    "phone": "+375172920441",
+    "place": "ChIJn3t2MtzP20YRu53rVqJq1W4",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJn3t2MtzP20YRu53rVqJq1W4",
+    "slug": "shinomontazh-na-chernyshevskogo"
+  },
+  {
+    "id": 66,
+    "name": "Шиномонтаж Васнецова",
+    "cat": "tire",
+    "catLabel": "шиномонтаж",
+    "addr": "ул. Васнецова 14",
+    "phone": "+375298925944",
+    "place": "ChIJK1t3dMzP20YR7XEC5-uxsog",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJK1t3dMzP20YR7XEC5-uxsog",
+    "slug": "shinomontazh-vasnetsova"
+  },
+  {
+    "id": 67,
+    "name": "Вершина",
+    "cat": "tire",
+    "catLabel": "шиномонтаж и СТО",
+    "addr": "ул. Гурского 28а",
+    "phone": "+375296600153",
+    "place": "ChIJQz0WYZ_b20YRbTrjIZhTbNg",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJQz0WYZ_b20YRbTrjIZhTbNg",
+    "slug": "vershina"
+  },
+  {
+    "id": 68,
+    "name": "Шиномонтаж на Олешева",
+    "cat": "tire",
+    "catLabel": "шиномонтаж",
+    "addr": "ул. Олешева 16",
+    "phone": "+375447602605",
+    "place": "ChIJ64XdugnQ20YRVxKSoMY0Ofk",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJ64XdugnQ20YRVxKSoMY0Ofk",
+    "slug": "shinomontazh-na-olesheva"
+  },
+  {
+    "id": 69,
+    "name": "Бардюр",
+    "cat": "tire",
+    "catLabel": "шиномонтаж",
+    "addr": "ул. Пожарского 27",
+    "phone": "+375295510721",
+    "place": "ChIJR-hs6OzN20YRJIcfGKknw40",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJR-hs6OzN20YRJIcfGKknw40",
+    "slug": "bardyur"
+  },
+  {
+    "id": 70,
+    "name": "Шиномонтаж Сухарево",
+    "cat": "tire",
+    "catLabel": "шиномонтаж",
+    "addr": "ул. Горецкого 49",
+    "phone": "+375259520964",
+    "place": "ChIJy0CQ1Ona20YRPzKr-fAiv_0",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJy0CQ1Ona20YRPzKr-fAiv_0",
+    "slug": "shinomontazh-suharevo"
+  },
+  {
+    "id": 71,
+    "name": "ЧСУП Монтож-ПЛ",
+    "cat": "tire",
+    "catLabel": "шиномонтаж",
+    "addr": "ул. Уборевича 81",
+    "phone": "+375299105608",
+    "place": "ChIJhz_QGiDT20YRI-SBjdBCZ6g",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJhz_QGiDT20YRI-SBjdBCZ6g",
+    "slug": "chsup-montozh-pl"
+  },
+  {
+    "id": 72,
+    "name": "Шиномонтаж и ремонт дисков",
+    "cat": "tire",
+    "catLabel": "шиномонтаж",
+    "addr": "ул. Казинца 33к1",
+    "phone": "+375293960666",
+    "place": "ChIJqy9fRxPR20YRJ93u_Eu5Dxk",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJqy9fRxPR20YRJ93u_Eu5Dxk",
+    "slug": "shinomontazh-i-remont-diskov"
+  },
+  {
+    "id": 73,
+    "name": "РуСо шиномонтаж",
+    "cat": "tire",
+    "catLabel": "шиномонтаж",
+    "addr": "ул. Ваупшасова 22",
+    "phone": "",
+    "place": "ChIJUdwXSs_P20YRMNkQUHflL6I",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJUdwXSs_P20YRMNkQUHflL6I",
+    "slug": "ruso-shinomontazh"
+  },
+  {
+    "id": 74,
+    "name": "РАДИУС",
+    "cat": "tire",
+    "catLabel": "шиномонтаж",
+    "addr": "ул. Франциска Скорины 50Б",
+    "phone": "+375339922500",
+    "place": "ChIJ24tn8kvP20YRQXzwqOpQ3HQ",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJ24tn8kvP20YRQXzwqOpQ3HQ",
+    "slug": "radius"
+  },
+  {
+    "id": 75,
+    "name": "БэдиГараж",
+    "cat": "tire",
+    "catLabel": "шиномонтаж",
+    "addr": "ул. Жилуновича 2/15",
+    "phone": "+375255169396",
+    "place": "ChIJn443oaTP20YRn6zx1LEcRrU",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJn443oaTP20YRn6zx1LEcRrU",
+    "slug": "bedigarazh"
+  },
+  {
+    "id": 76,
+    "name": "Шиномонтаж на Шаранговича",
+    "cat": "tire",
+    "catLabel": "шиномонтаж",
+    "addr": "ул. Шаранговича 79",
+    "phone": "+375339909083",
+    "place": "ChIJ08D52hnb20YRqqs3_bJftyI",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJ08D52hnb20YRqqs3_bJftyI",
+    "slug": "shinomontazh-na-sharangovicha"
+  },
+  {
+    "id": 77,
+    "name": "Perfect Look Service & Wash",
+    "cat": "wash",
+    "catLabel": "автомойка и шиномонтаж",
+    "addr": "ул. Центральная 1А",
+    "phone": "+375296267070",
+    "place": "ChIJ1RR8OPnN20YRg7tYHQdY_CU",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJ1RR8OPnN20YRg7tYHQdY_CU",
+    "slug": "perfect-look-service-wash"
+  },
+  {
+    "id": 78,
+    "name": "Ручная автомойка 4x4",
+    "cat": "wash",
+    "catLabel": "автомойка",
+    "addr": "Логойский тракт 22",
+    "phone": "+375291430543",
+    "place": "ChIJCSEFfznP20YRpC9wbOOdxxs",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJCSEFfznP20YRpC9wbOOdxxs",
+    "slug": "ruchnaya-avtomoyka-4x4"
+  },
+  {
+    "id": 79,
+    "name": "Новый Двор",
+    "cat": "wash",
+    "catLabel": "автомойка",
+    "addr": "Новый Двор 93Б",
+    "phone": "+375293547777",
+    "place": "ChIJCzARNuvT20YRBn1tSVaOpWk",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJCzARNuvT20YRBn1tSVaOpWk",
+    "slug": "novyy-dvor"
+  },
+  {
+    "id": 80,
+    "name": "NANO-PRO",
+    "cat": "wash",
+    "catLabel": "автомойка",
+    "addr": "ул. Монтажников 9",
+    "phone": "+375291994020",
+    "place": "ChIJWUzjivja20YRFKu06RXxCYM",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJWUzjivja20YRFKu06RXxCYM",
+    "slug": "nano-pro"
+  },
+  {
+    "id": 81,
+    "name": "F1 Detailing",
+    "cat": "wash",
+    "catLabel": "автомойка",
+    "addr": "ул. Карвата 73/7",
+    "phone": "+375296285139",
+    "place": "ChIJnzjz3oPO20YRByv-RPfzij0",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJnzjz3oPO20YRByv-RPfzij0",
+    "slug": "f1-detailing"
+  },
+  {
+    "id": 82,
+    "name": "Чистый CAR",
+    "cat": "wash",
+    "catLabel": "автомойка",
+    "addr": "ул. Гурского 11а",
+    "phone": "+375291606084",
+    "place": "ChIJfwu5MUHb20YRQ_FGA6fQe4Q",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJfwu5MUHb20YRQ_FGA6fQe4Q",
+    "slug": "chistyy-car"
+  },
+  {
+    "id": 83,
+    "name": "Веселые Шланги",
+    "cat": "wash",
+    "catLabel": "автомойка",
+    "addr": "ул. Янки Мавра 41",
+    "phone": "+375296696692",
+    "place": "ChIJsWHYaaLb20YRtXogri4dEVQ",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJsWHYaaLb20YRtXogri4dEVQ",
+    "slug": "veselye-shlangi"
+  },
+  {
+    "id": 84,
+    "name": "Автомойка на Петра Глебки",
+    "cat": "wash",
+    "catLabel": "автомойка",
+    "addr": "ул. Петра Глебки 17",
+    "phone": "+375447118118",
+    "place": "ChIJK6HShSTF20YR8nGKU2XVmoY",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJK6HShSTF20YR8nGKU2XVmoY",
+    "slug": "avtomoyka-na-petra-glebki"
+  },
+  {
+    "id": 85,
+    "name": "Автомойка Шабаны",
+    "cat": "wash",
+    "catLabel": "автомойка и шиномонтаж",
+    "addr": "ул. Селицкого 39Б",
+    "phone": "+375293996000",
+    "place": "ChIJmWXyjz3T20YRONQ2sToBy_k",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJmWXyjz3T20YRONQ2sToBy_k",
+    "slug": "avtomoyka-shabany"
+  },
+  {
+    "id": 86,
+    "name": "пер. Вузовский 7",
+    "cat": "wash",
+    "catLabel": "автомойка, СТО и шиномонтаж",
+    "addr": "",
+    "phone": "+375291887282",
+    "place": "ChIJG6APnDDP20YRBIk4rlfNlQc",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJG6APnDDP20YRBIk4rlfNlQc",
+    "slug": "per-vuzovskiy-7"
+  },
+  {
+    "id": 87,
+    "name": "Brooclean",
+    "cat": "wash",
+    "catLabel": "автомойка",
+    "addr": "пр-т Победителей 65к1, паркинг ТЦ Замок",
+    "phone": "+375445600056",
+    "place": "ChIJJTjQ49fF20YRq8uN4SLYuIs",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJJTjQ49fF20YRq8uN4SLYuIs",
+    "slug": "brooclean"
+  },
+  {
+    "id": 88,
+    "name": "FASTCLEAN",
+    "cat": "wash",
+    "catLabel": "автомойка и детейлинг",
+    "addr": "ул. Змитрока Бядули 13к6",
+    "phone": "+375293529797",
+    "place": "ChIJoyKRfhfP20YRgJZtsugizZg",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJoyKRfhfP20YRgJZtsugizZg",
+    "slug": "fastclean"
+  },
+  {
+    "id": 89,
+    "name": "МотоСоул",
+    "cat": "wash",
+    "catLabel": "автомойка",
+    "addr": "ул. Селицкого 21н",
+    "phone": "+375293476655",
+    "place": "ChIJN82GI-_S20YRD8TfQVffM9M",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJN82GI-_S20YRD8TfQVffM9M",
+    "slug": "motosoul"
+  },
+  {
+    "id": 90,
+    "name": "Autocleaning",
+    "cat": "wash",
+    "catLabel": "автомойка и химчистка",
+    "addr": "пр-д Масюковщина 10",
+    "phone": "+375291677349",
+    "place": "ChIJ06eMwr3F20YRDtcce43ZJp4",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJ06eMwr3F20YRDtcce43ZJp4",
+    "slug": "autocleaning"
+  },
+  {
+    "id": 91,
+    "name": "Fun Fox",
+    "cat": "wash",
+    "catLabel": "автомойка",
+    "addr": "ул. Инженерная 43б",
+    "phone": "+375293055065",
+    "place": "ChIJfSTbCTXT20YRWmMH-ZK3C9g",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJfSTbCTXT20YRWmMH-ZK3C9g",
+    "slug": "fun-fox"
+  },
+  {
+    "id": 92,
+    "name": "АКВА РИФ",
+    "cat": "wash",
+    "catLabel": "автомойка",
+    "addr": "ул. Жилуновича 2г",
+    "phone": "+375299578257",
+    "place": "ChIJlS0pIRLO20YRzGs33BVQrrk",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJlS0pIRLO20YRzGs33BVQrrk",
+    "slug": "akva-rif"
+  },
+  {
+    "id": 93,
+    "name": "Аква Юджин V12",
+    "cat": "wash",
+    "catLabel": "автомойка",
+    "addr": "ул. Машиностроителей 9а",
+    "phone": "+375296191616",
+    "place": "ChIJt12A2dPT20YRW7IW_8imINU",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJt12A2dPT20YRW7IW_8imINU",
+    "slug": "akva-yudzhin-v12"
+  },
+  {
+    "id": 94,
+    "name": "Light Detailing",
+    "cat": "wash",
+    "catLabel": "детейлинг и автомойка",
+    "addr": "ул. Щетовка 35",
+    "phone": "+375293979899",
+    "place": "ChIJ_VaL22XR20YRywaIDbQABgs",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJ_VaL22XR20YRywaIDbQABgs",
+    "slug": "light-detailing"
+  },
+  {
+    "id": 95,
+    "name": "PRESALE STUDIO",
+    "cat": "wash",
+    "catLabel": "детейлинг и химчистка",
+    "addr": "ул. Светлая 17, Ждановичи",
+    "phone": "+375339117071",
+    "place": "ChIJ58cbNxDF20YRmnKfuBPgUUc",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJ58cbNxDF20YRmnKfuBPgUUc",
+    "slug": "presale-studio"
+  },
+  {
+    "id": 96,
+    "name": "Garrage",
+    "cat": "wash",
+    "catLabel": "автомойка",
+    "addr": "ул. Максима Богдановича 155Б",
+    "phone": "+375447967070",
+    "place": "ChIJU5yTvLbP20YRuorfcDqdQ5U",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJU5yTvLbP20YRuorfcDqdQ5U",
+    "slug": "garrage"
+  },
+  {
+    "id": 97,
+    "name": "Мойкер",
+    "cat": "wash",
+    "catLabel": "автомойка",
+    "addr": "ул. Автомобилистов 8а",
+    "phone": "+375291698334",
+    "place": "ChIJEcoAmtvF20YRd_hFeFguFgQ",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJEcoAmtvF20YRd_hFeFguFgQ",
+    "slug": "moyker"
+  },
+  {
+    "id": 98,
+    "name": "Smile Detailing",
+    "cat": "wash",
+    "catLabel": "детейлинг и автомойка",
+    "addr": "2-й Брестский пер. 43",
+    "phone": "+375445762344",
+    "place": "ChIJY-ywpP7R20YRl3y8V1YrFRw",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJY-ywpP7R20YRl3y8V1YrFRw",
+    "slug": "smile-detailing"
+  },
+  {
+    "id": 99,
+    "name": "Автомойка на Ольшевского — Комплекс Плюс",
+    "cat": "wash",
+    "catLabel": "автомойка",
+    "addr": "ул. Ольшевского 20а",
+    "phone": "+375296595259",
+    "place": "ChIJvbyXSkbF20YRFf3CUO1YXe0",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJvbyXSkbF20YRFf3CUO1YXe0",
+    "slug": "avtomoyka-na-olshevskogo-kompleks-plyus"
+  },
+  {
+    "id": 100,
+    "name": "Аквалотос Плюс",
+    "cat": "wash",
+    "catLabel": "автомойка",
+    "addr": "ул. Ваупшасова 3Б",
+    "phone": "+375293091929",
+    "place": "ChIJodJUMkLP20YRq4M7G7aBkLE",
+    "mapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJodJUMkLP20YRq4M7G7aBkLE",
+    "slug": "akvalotos-plyus"
+  }
+];
+
+    const grid = document.getElementById("grid");
+    const counter = document.getElementById("counter");
+    const searchInput = document.getElementById("searchInput");
+    const filterGroup = document.getElementById("filterGroup");
+    const useRelative = location.hostname === "k1ir2i3l4l5.github.io";
+
+    let activeCat = "all";
+    let searchQuery = "";
+
+    function render() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = SITES.filter(item => {
+        const matchCat = activeCat === "all" || item.cat === activeCat;
+        if (!matchCat) return false;
+        if (!q) return true;
+        return (
+          String(item.id) === q ||
+          item.name.toLowerCase().includes(q) ||
+          item.addr.toLowerCase().includes(q) ||
+          item.phone.toLowerCase().includes(q) ||
+          item.slug.toLowerCase().includes(q)
+        );
+      });
+
+      counter.textContent = `Показано: ${filtered.length} из ${SITES.length}`;
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty">Ничего не найдено по запросу «${escapeHtml(searchQuery)}»</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const fullUrl = `${BASE_URL}${item.slug}/`;
+        const demoHref = useRelative ? `./${item.slug}/` : fullUrl;
+        const mapHref = item.mapsUrl || `https://www.google.com/maps/place/?q=place_id:${item.place}`;
+        const phoneHtml = item.phone
+          ? `<a href="tel:${item.phone}">${item.phone}</a>`
+          : `<span>Телефон в Картах</span>`;
+
+        return `
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class="card-num">#${String(item.id).padStart(3, "0")} · /${item.slug}/</span>
+                <span class="badge ${item.cat}">${escapeHtml(item.catLabel)}</span>
+              </div>
+              <h2 class="card-title">${escapeHtml(item.name)}</h2>
+              <div class="card-meta">
+                <div>${escapeHtml(item.addr)}</div>
+                <div>${phoneHtml}</div>
+              </div>
+            </div>
+            <div class="card-actions">
+              <a class="btn-primary" href="${demoHref}" target="_blank" rel="noopener">Открыть сайт</a>
+              <button class="btn-secondary" type="button" data-copy="${fullUrl}">Ссылка</button>
+              <a class="btn-secondary" href="${mapHref}" target="_blank" rel="noopener">Карта</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    searchInput.addEventListener("input", e => {
+      searchQuery = e.target.value;
+      render();
+    });
+
+    filterGroup.addEventListener("click", e => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      filterGroup.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeCat = btn.dataset.cat;
+      render();
+    });
+
+    grid.addEventListener("click", async e => {
+      const copyBtn = e.target.closest("[data-copy]");
+      if (!copyBtn) return;
+      const url = copyBtn.dataset.copy;
+      try {
+        await navigator.clipboard.writeText(url);
+        const orig = copyBtn.textContent;
+        copyBtn.textContent = "Скопировано";
+        setTimeout(() => (copyBtn.textContent = orig), 1200);
+      } catch {
+        prompt("Скопируйте ссылку:", url);
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
